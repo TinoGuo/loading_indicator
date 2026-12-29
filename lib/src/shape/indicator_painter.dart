@@ -1,6 +1,6 @@
 import 'dart:math';
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:loading_indicator/src/decorate/decorate.dart';
 
 const double _kMinIndicatorSize = 36.0;

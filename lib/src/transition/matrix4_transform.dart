@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 /// Strongly typed matrix transforms that keep compatibility with Flutter
 /// versions whose bundled vector_math predates 2.2.0.

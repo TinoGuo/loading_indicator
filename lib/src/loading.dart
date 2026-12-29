@@ -1,6 +1,6 @@
 library loading;
 
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 
 import 'control/loading_indicator_controller.dart';
 import 'decorate/decorate.dart';
@@ -111,7 +111,7 @@ class LoadingIndicator extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     List<Color> safeColors = colors == null || colors!.isEmpty
-        ? [Theme.of(context).primaryColor]
+        ? [IconTheme.of(context).color ?? const Color(0xFF000000)]
         : colors!;
     return IndicatorControlScope(
       controller: controller,

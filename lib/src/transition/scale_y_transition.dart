@@ -1,4 +1,4 @@
-import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:loading_indicator/src/transition/matrix4_transform.dart';
 
 /// Animates the y axis scale of a transformed widget.

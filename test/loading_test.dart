@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:loading_indicator/loading_indicator.dart';
+import 'package:loading_indicator/src/decorate/decorate.dart';
 import 'package:loading_indicator/src/shape/indicator_painter.dart';
 import 'package:loading_indicator/src/transition/matrix4_transform.dart';
 
@@ -139,5 +140,36 @@ void main() {
 
     await tester.pumpWidget(const SizedBox.shrink());
     controller.dispose();
+  });
+
+  group('default color', () {
+    List<Color> indicatorColors(WidgetTester tester) => tester
+        .widget<DecorateContext>(find.byType(DecorateContext))
+        .decorateData
+        .colors;
+
+    const indicator = Directionality(
+      textDirection: TextDirection.ltr,
+      child: Center(
+        child: LoadingIndicator(indicatorType: Indicator.ballPulse),
+      ),
+    );
+
+    testWidgets('comes from the surrounding icon theme', (tester) async {
+      await tester.pumpWidget(
+        const IconTheme(
+          data: IconThemeData(color: Color(0xFF00FF00)),
+          child: indicator,
+        ),
+      );
+
+      expect(indicatorColors(tester), const [Color(0xFF00FF00)]);
+    });
+
+    testWidgets('is black without an icon theme', (tester) async {
+      await tester.pumpWidget(indicator);
+
+      expect(indicatorColors(tester), const [Color(0xFF000000)]);
+    });
   });
 }
